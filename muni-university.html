@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muni University - Student Exam Registration</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #e8e8e8;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+  }
+
+  /* ── TOP HEADER ── */
+  .page-header {
+    width: 100%;
+    max-width: 720px;
+    background: #f0f0f0;
+    border: 1px solid #ccc;
+    text-align: center;
+    padding: 8px 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+    border-bottom: 2px solid #aaa;
+  }
+
+  /* ── CARD ── */
+  .card {
+    width: 100%;
+    max-width: 720px;
+    background: #d9d9d9;
+    border: 1px solid #bbb;
+  }
+
+  /* ── PHOTO AREA ── */
+  .photo-section {
+    padding: 16px;
+    background: #d9d9d9;
+  }
+
+  .photo-box {
+    width: 200px;
+    height: 210px;
+    background: #c0c0c0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #aaa;
+    overflow: hidden;
+    cursor: default;
+    position: relative;
+  }
+
+  .photo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+  }
+
+  .photo-box img.loaded { display: block; }
+
+  .photo-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    color: #777;
+  }
+
+  .photo-placeholder svg { width: 90px; height: 90px; fill: #888; }
+  .photo-placeholder span { font-size: 11px; }
+
+  #photoInput { display: none; }
+
+  /* ── SECTION HEADER ── */
+  .section-header {
+    background: #b0b8c8;
+    text-align: center;
+    padding: 7px 12px;
+    font-weight: 700;
+    font-size: 13px;
+    color: #111;
+    letter-spacing: 0.5px;
+    border-top: 1px solid #99a0b0;
+    border-bottom: 1px solid #99a0b0;
+  }
+
+  /* ── INFO ROWS ── */
+  .info-section {
+    background: #f5f5f5;
+    padding: 10px 14px;
+  }
+
+  .info-row {
+    display: flex;
+    align-items: baseline;
+    padding: 3px 0;
+    font-size: 13px;
+    color: #222;
+  }
+
+  .info-label {
+    width: 110px;
+    flex-shrink: 0;
+    color: #444;
+    font-size: 12px;
+  }
+
+  .info-value {
+    font-weight: 700;
+    font-size: 13px;
+    color: #111;
+    background: transparent;
+    min-width: 60px;
+    font-family: inherit;
+  }
+
+  /* ── COURSE UNITS ── */
+  .courses-section {
+    background: #f5f5f5;
+    padding: 6px 14px 12px;
+  }
+
+  .course-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 0;
+    border-bottom: 1px solid #e0e0e0;
+    font-size: 12.5px;
+    color: #222;
+    gap: 10px;
+  }
+
+  .course-name {
+    outline: none;
+    border: none;
+    background: transparent;
+    font-size: 12.5px;
+    font-family: inherit;
+    color: #222;
+    flex: 1;
+  }
+
+  .course-status {
+    font-size: 12px;
+    color: #333;
+    min-width: 50px;
+    text-align: right;
+    background: transparent;
+    font-family: inherit;
+  }
+
+  @media print {
+    body { background: white; }
+    .card { border: 1px solid #999; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP HEADER -->
+<div class="page-header">Muni University</div>
+
+<!-- MAIN CARD -->
+<div class="card">
+
+  <!-- PHOTO -->
+  <div class="photo-section">
+    <div class="photo-box" onclick="document.getElementById('photoInput').click()" style="cursor:default;">
+      <img id="studentPhoto" src="" alt="Student Photo">
+      <div class="photo-placeholder" id="photoPlaceholder">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="35" r="22"/>
+          <ellipse cx="50" cy="85" rx="35" ry="25"/>
+        </svg>
+      </div>
+    </div>
+    <input type="file" id="photoInput" accept="image/*" onchange="loadPhoto(event)" style="display:none;">
+  </div>
+
+  <!-- STUDENT NAME HEADER -->
+  <div class="section-header" id="nameHeader" contenteditable="true" spellcheck="false">NAKYAJJA BRIDGET</div>
+
+  <!-- STUDENT INFO -->
+  <div class="info-section">
+    <div class="info-row">
+      <span class="info-label">STD NO.</span>
+      <span class="info-value" contenteditable="true" spellcheck="false">2401200546</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">REG NO.</span>
+      <span class="info-value" contenteditable="true" spellcheck="false">2024/U/NSM/00546</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">NAME.</span>
+      <span class="info-value" contenteditable="true" spellcheck="false" oninput="syncName(this)">NAKYAJJA BRIDGET</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">SEX.</span>
+      <span class="info-value" contenteditable="true" spellcheck="false">F</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">ACC YR.</span>
+      <span class="info-value" contenteditable="true" spellcheck="false">2025/2026</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">STUDY YR.</span>
+      <span class="info-value" contenteditable="true" spellcheck="false">2</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">SEM</span>
+      <span class="info-value" contenteditable="true" spellcheck="false">2</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">PROV.</span>
+      <span class="info-value" contenteditable="true" spellcheck="false">false</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">PROV EXP.</span>
+      <span class="info-value" contenteditable="true" spellcheck="false">null</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">REG BY.</span>
+      <span class="info-value" contenteditable="true" spellcheck="false">SELF</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">A/C BAL.</span>
+      <span class="info-value" contenteditable="true" spellcheck="false">UGX. 0</span>
+    </div>
+  </div>
+
+  <!-- COURSE UNITS HEADER -->
+  <div class="section-header">COURSE UNITS</div>
+
+  <!-- COURSES -->
+  <div class="courses-section">
+    <div id="courseList">
+      <div class="course-row">
+        <span class="course-name" contenteditable="true" spellcheck="false">(NSM2201) HEALTH ASSESSMENT</span>
+        <span class="course-status" contenteditable="true" spellcheck="false">normal</span>
+      </div>
+      <div class="course-row">
+        <span class="course-name" contenteditable="true" spellcheck="false">(NSM2301) COMMUNITY BASED NURSING CARE</span>
+        <span class="course-status" contenteditable="true" spellcheck="false">normal</span>
+      </div>
+      <div class="course-row">
+        <span class="course-name" contenteditable="true" spellcheck="false">(NSM2302) REPRODUCTIVE AND ADOLESCENT HEALTH</span>
+        <span class="course-status" contenteditable="true" spellcheck="false">normal</span>
+      </div>
+      <div class="course-row">
+        <span class="course-name" contenteditable="true" spellcheck="false">(NSM2303) EPIDEMIOLOGY AND BIOSTATISTICS</span>
+        <span class="course-status" contenteditable="true" spellcheck="false">normal</span>
+      </div>
+      <div class="course-row">
+        <span class="course-name" contenteditable="true" spellcheck="false">(NSM2203) CLINICAL PHARMACOLOGY</span>
+        <span class="course-status" contenteditable="true" spellcheck="false">normal</span>
+      </div>
+      <div class="course-row">
+        <span class="course-name" contenteditable="true" spellcheck="false">(NSM2204) SYSTEMIC PATHOPHYSIOLOGY</span>
+        <span class="course-status" contenteditable="true" spellcheck="false">normal</span>
+      </div>
+      <div class="course-row">
+        <span class="course-name" contenteditable="true" spellcheck="false">(NSM2202) CLINICAL MICROBIOLOGY AND PARASITOLOGY</span>
+        <span class="course-status" contenteditable="true" spellcheck="false">normal</span>
+      </div>
+    </div>
+
+  </div>
+
+</div><!-- end card -->
+
+
+<script>
+  function loadPhoto(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = document.getElementById('studentPhoto');
+      img.src = ev.target.result;
+      img.classList.add('loaded');
+      document.getElementById('photoPlaceholder').style.display = 'none';
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function syncName(el) {
+    document.getElementById('nameHeader').textContent = el.textContent.toUpperCase();
+  }
+
+  function exportHTML() {
+    // Grab the full live DOM including all edits
+    const html = document.documentElement.outerHTML;
+    const blob = new Blob([html], { type: 'text/html' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'exam-card.html';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }
+</script>
+
+<!-- Hidden export button — only visible when you need it, press E key to trigger -->
+<div id="exportBtn" style="position:fixed;bottom:18px;right:18px;background:#2a2a2a;color:#fff;padding:8px 16px;border-radius:6px;font-size:12px;cursor:pointer;font-family:sans-serif;opacity:0.15;transition:opacity 0.2s;"
+  onmouseenter="this.style.opacity='1'" onmouseleave="this.style.opacity='0.15'" onclick="exportHTML()">
+  ⬇ Export
+</div>
+</body>
+</html>

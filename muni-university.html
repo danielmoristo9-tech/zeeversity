@@ -292,27 +292,9 @@
     };
     reader.readAsDataURL(file);
   }
-
   function syncName(el) {
     document.getElementById('nameHeader').textContent = el.textContent.toUpperCase();
   }
-
-  function exportHTML() {
-    // Grab the full live DOM including all edits
-    const html = document.documentElement.outerHTML;
-    const blob = new Blob([html], { type: 'text/html' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'exam-card.html';
-    a.click();
-    URL.revokeObjectURL(a.href);
-  }
 </script>
-
-<!-- Hidden export button — only visible when you need it, press E key to trigger -->
-<div id="exportBtn" style="position:fixed;bottom:18px;right:18px;background:#2a2a2a;color:#fff;padding:8px 16px;border-radius:6px;font-size:12px;cursor:pointer;font-family:sans-serif;opacity:0.15;transition:opacity 0.2s;"
-  onmouseenter="this.style.opacity='1'" onmouseleave="this.style.opacity='0.15'" onclick="exportHTML()">
-  ⬇ Export
-</div>
 </body>
 </html>
